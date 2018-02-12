@@ -1,6 +1,15 @@
-`Pretty::Method` invokes crystal methods by string.
+`Pretty::Method` helps meta programming on Crystal.
+Its `call` method invokes methods dynamically via string of method name.
 
-## `call(name : String)`
+## `Pretty.method(instance)`
+
+This is a shortcut for `Pretty::Method(T).new(instance)`.
+
+```crystal
+Pretty.method(1.5).call("ceil") # => 2.0
+```
+
+## `Pretty::Method(T)#call(name : String)`
 
 This invokes method represented by given string and returns the result `T` if the method exists.
 Otherwise, it raises `Pretty::Method::NotFound`.
@@ -18,7 +27,7 @@ Because `Pretty::Method` currently supports only following methods.
 3. **no blocks**
 4. **defined in the class not in ancestors**
 
-## `call?(name : String)`
+## `Pretty::Method(T)#call?(name : String)`
 
 This is same as `call` except it returns `nil` rather than raising errors when method doesn't exist.
 
